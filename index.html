@@ -11,14 +11,14 @@
 <div class="app">
 <header>
  <div class="row" style="gap:14px"><button class="btn small" id="backButton" onclick="goBack()" style="display:none" aria-label="Go back">← Back</button><div class="logo">forma<span>.</span></div></div>
- <div class="header-right"><span class="sub desktop-only" id="headerLabel">Your money, your direction.</span><button class="btn small desktop-only" data-nav="buckets">Buckets</button><button class="icon-btn" data-nav="settings" title="Settings" aria-label="Settings">⚙</button><div class="avatar" id="avatar" data-nav="settings" style="cursor:pointer" title="Profile & Settings">F</div></div>
+ <div class="header-right"><span class="sub desktop-only" id="headerLabel">Your money, your direction.</span><button class="btn small desktop-only" onclick="navigate('buckets')">Buckets</button><button class="icon-btn" onclick="navigate('settings')" title="Settings" aria-label="Settings">⚙</button><div class="avatar" id="avatar" onclick="navigate('settings')" style="cursor:pointer" title="Profile & Settings">F</div></div>
 </header>
 <main>
 <div class="welcome">
  <div><h1 id="pageTitle">Financial overview</h1><p class="sub" id="today"></p></div>
  <div class="actions" id="dashboardActions">
   <div class="mode-switch"><button class="active" id="actualBtn" onclick="setMode('actual')">Actual</button><button id="projectedBtn" onclick="setMode('projected')">Projected</button></div>
-  <button class="btn primary" id="openTxBtn">＋ <span class="desktop-only">Add entry</span></button>
+  <button class="btn primary" onclick="openTransaction()">＋ <span class="desktop-only">Add entry</span></button>
  </div>
 </div>
 
@@ -26,7 +26,7 @@
  <div class="section-head" style="margin-bottom:10px"><div><h2>Start with an allocation rule</h2><p class="sub">Forma is ready for your system. Choose a preset or build your own categories from scratch.</p></div></div>
  <div class="row" style="flex-wrap:wrap"><select class="preset-select" id="onboardingAllocationMode" onchange="setAllocationMode(this.value)">
   <option value="blank">Blank / None</option><option value="50-30-20">50 / 30 / 20</option><option value="60-40">60 / 40</option><option value="70-20-10">70 / 20 / 10</option><option value="80-20">80 / 20</option><option value="pay-yourself-first">Pay Yourself First</option><option value="custom">Custom</option>
- </select><button class="btn primary" data-nav="buckets">Set up buckets</button></div>
+ </select><button class="btn primary" onclick="navigate('buckets')">Set up buckets</button></div>
 </div>
 <div id="actualView" class="view active">
  <div class="row" style="justify-content:flex-end;margin-bottom:12px;flex-wrap:wrap">
@@ -67,7 +67,7 @@
  </div>
  <div class="grid content-grid">
   <div class="card">
-   <div class="section-head"><div><h2>Your allocations</h2><p class="sub">Where this month's income is going</p></div><button class="btn small" data-nav="buckets">Edit splits ↗</button></div>
+   <div class="section-head"><div><h2>Your allocations</h2><p class="sub">Where this month's income is going</p></div><button class="btn small" onclick="navigate('buckets')">Edit splits ↗</button></div>
    <div class="allocation-summary" id="allocationBar"></div><div class="legend" id="allocationLegend"></div>
    <div style="height:1px;background:var(--line);margin:20px 0"></div>
    <div class="section-head"><h3>Bucket balances</h3><span class="sub">Month activity / available</span></div><div class="bucket-list" id="bucketProgress"></div>
@@ -75,13 +75,13 @@
   <div class="right-stack">
    <div class="card balance-card"><div class="stat-label">Available cash</div><div class="stat-value" id="cashStat">₱0</div><div class="stat-foot">Opening balances + logged income − logged expenses</div></div>
    <div class="card"><div class="section-head"><div><h2>Your goals</h2><p class="sub">Small steps add up</p></div><span>◉</span></div><div id="goalsList"></div></div>
-   <div class="card"><div class="section-head"><h3>Income settings</h3><button class="btn small" id="editIncomeBtn">Edit</button></div>
+   <div class="card"><div class="section-head"><h3>Income settings</h3><button class="btn small" onclick="openIncome()">Edit</button></div>
     <div class="row" style="justify-content:space-between"><span class="sub">Monthly take-home</span><b id="baseIncome">₱0</b></div>
     <div class="row" style="justify-content:space-between;margin-top:12px"><span class="sub">Side income & bonuses</span><b id="extraIncome">₱0</b></div>
    </div>
   </div>
  </div>
- <div class="card transactions"><div class="section-head"><div><h2>Activity</h2><p class="sub" id="activityCaption">Transactions in the selected month</p></div><button class="btn small" id="openTxBtn">＋ Add entry</button></div>
+ <div class="card transactions"><div class="section-head"><div><h2>Activity</h2><p class="sub" id="activityCaption">Transactions in the selected month</p></div><button class="btn small" onclick="openTransaction()">＋ Add entry</button></div>
   <table><thead><tr><th>TRANSACTION</th><th>DATE</th><th>TYPE</th><th>BUCKET</th><th style="text-align:right">AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table>
  </div>
 </div>
@@ -144,7 +144,7 @@
   <div class="form-grid">
    <div class="field"><label>Your name</label><input id="profileName" maxlength="40" placeholder="e.g. Alex"></div>
    <div class="field"><label>Header initials</label><input id="profileInitials" maxlength="3" placeholder="F"></div>
-  </div><div class="modal-actions"><button class="btn primary" id="saveProfileBtn">Save profile</button></div>
+  </div><div class="modal-actions"><button class="btn primary" onclick="saveProfile()">Save profile</button></div>
  </div>
  <div class="card" style="margin-top:15px">
   <h2>Allocation mode</h2><p class="sub">Presets create starter buckets with zero balances and no transactions. Choose Custom to design your own.</p>
@@ -153,7 +153,7 @@
  <div class="card" style="margin-top:15px">
   <h2>Currency & income</h2><div class="setting-row"><div><b>Currency symbol</b><p class="sub">Choose how money is displayed.</p></div>
    <select id="currencySelect" onchange="changeCurrency(this.value)" style="max-width:190px"><option value="₱">₱ Philippine Peso</option><option value="$">$ US Dollar</option><option value="€">€ Euro</option><option value="£">£ British Pound</option><option value="¥">¥ Yen</option><option value="S$">S$ Singapore Dollar</option><option value="A$">A$ Australian Dollar</option></select>
-  </div><button class="btn" style="margin-top:14px" id="editIncomeBtn">Edit income settings</button>
+  </div><button class="btn" style="margin-top:14px" onclick="openIncome()">Edit income settings</button>
  </div>
  <div class="card" style="margin-top:15px">
   <h2>Rollover</h2><p class="sub">Carry unspent Spending allocations into the next month.</p>
@@ -163,17 +163,17 @@
  <div class="card" style="margin-top:15px">
   <h2>Data management</h2><p class="sub">Storage is per-browser and per-origin. Data does not automatically sync across devices or browsers; cross-device sync requires a backend.</p>
   <div class="sub" id="dataStatus" style="margin-top:10px">Last saved: — · Last exported: —</div>
-  <div class="actions" style="margin-top:15px;flex-wrap:wrap"><button class="btn" id="exportBtn">Export backup</button><button class="btn" id="importBtn">Import backup</button><input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)"><button class="btn" id="sampleBtn">Load sample data (₱)</button><button class="btn danger" id="resetBtn">Clear all data</button></div>
-  <div style="margin-top:18px"><div class="row" style="justify-content:space-between"><b>Recently deleted &amp; undo history</b><button class="btn small" id="refreshRecoveryBtn">Refresh</button></div><div id="recoveryList" class="sub" style="margin-top:10px">No recoverable changes.</div></div>
+  <div class="actions" style="margin-top:15px;flex-wrap:wrap"><button class="btn" onclick="exportData()">Export backup</button><button class="btn" onclick="document.getElementById('importFile').click()">Import backup</button><input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)"><button class="btn" onclick="loadSampleData()">Load sample data (₱)</button><button class="btn danger" onclick="resetData()">Clear all data</button></div>
+  <div style="margin-top:18px"><div class="row" style="justify-content:space-between"><b>Recently deleted &amp; undo history</b><button class="btn small" onclick="renderRecovery()">Refresh</button></div><div id="recoveryList" class="sub" style="margin-top:10px">No recoverable changes.</div></div>
  </div>
 </div>
 </main>
 <footer>FORMA · Your money, your direction. · Financial data stays in this browser.</footer>
 <nav class="mobile-nav">
  <button class="active" data-view="dashboard" onclick="navigate('dashboard')"><span>⌂</span>Home</button>
- <button data-view="buckets" data-nav="buckets"><span>▤</span>Buckets</button>
- <button id="openTxBtn"><span>＋</span>Add</button>
- <button data-view="settings" data-nav="settings"><span>⚙</span>Settings</button>
+ <button data-view="buckets" onclick="navigate('buckets')"><span>▤</span>Buckets</button>
+ <button onclick="openTransaction()"><span>＋</span>Add</button>
+ <button data-view="settings" onclick="navigate('settings')"><span>⚙</span>Settings</button>
 </nav>
 </div>
 
@@ -231,7 +231,7 @@
   <div class="field full"><label>Monthly take-home pay</label><input type="number" id="incomeBase" min="0" step=".01" required></div>
   <div class="field"><label>Side income</label><input type="number" id="incomeSide" min="0" step=".01"></div>
   <div class="field"><label>Recurring bonuses</label><input type="number" id="incomeBonus" min="0" step=".01"></div>
- </div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal('incomeModal')">Cancel</button><button class="btn primary">Save income</button></div></form>
+ </div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal('incomeModal')">Cancel</button><button type="submit" class="btn primary">Save income</button></div></form>
 </div></div>
 
 <div class="phase-celebration" id="celebration" onclick="if(event.target===this)closeCelebration()"><div class="celebrate-card" role="dialog" aria-modal="true" aria-labelledby="celebrateTitle"><button type="button" class="btn small celebrate-close" onclick="closeCelebration()" aria-label="Dismiss achievement">✕</button>
@@ -241,6 +241,9 @@
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="src/app.js"></script>
+<script src="src/state.js"></script>
+<script src="src/finance.js"></script>
+<script src="src/chart.js"></script>
+<script src="src/app.js"></script>
 </body>
 </html>
