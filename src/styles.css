@@ -21,7 +21,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 header{height:76px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:10}
 .logo{font:800 23px Manrope,sans-serif;letter-spacing:-1.2px}.logo span{color:var(--green)}
 .header-right,.actions,.row,.mode-switch{display:flex;align-items:center;gap:10px}
-.header-right{gap:18px}.avatar{width:34px;height:34px;border-radius:50%;background:var(--green-bg);display:grid;place-items:center;color:var(--green);font-weight:700}
+.header-right{gap:16px;min-width:0}.avatar{width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:0;margin:0;line-height:1;font-size:16px;color:var(--green);font-weight:700}
+.settings-pill{height:40px;width:40px;flex:0 0 40px;display:flex;align-items:center;flex-direction:row-reverse;gap:9px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);overflow:hidden;white-space:nowrap;transition:width .24s ease,border-color .2s ease,background .2s ease;}
+.settings-pill:hover,.settings-pill:focus-visible{width:116px;border-color:var(--green);background:var(--surface-2)}
+.settings-pill .settings-word{opacity:0;max-width:0;overflow:hidden;transition:opacity .16s ease,max-width .24s ease;font-size:12px;font-weight:650}
+.settings-pill:hover .settings-word,.settings-pill:focus-visible .settings-word{opacity:1;max-width:62px}
+@media(prefers-reduced-motion:reduce){.settings-pill,.settings-pill .settings-word{transition:none}}
 .btn{border:1px solid var(--line);padding:10px 14px;border-radius:10px;background:var(--surface);font-weight:600;transition:.2s}
 .btn:hover{border-color:var(--green);transform:translateY(-1px)}.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn.green{background:var(--green-bg);color:var(--green);border-color:transparent}.btn.danger{color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}
