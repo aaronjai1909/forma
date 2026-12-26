@@ -17,7 +17,7 @@ A web application for personal finance tracking and visualization, built with va
 
 ### 1. Download and Extract the Files
 
-1. Download `forma-github-ready.zip` (or download/clone the repository from GitHub) to your computer.
+1. Download/clone the repository from GitHub to your computer.
 2. Extract the `.zip` archive into a folder named `forma`.
 3. Open the `forma` folder and verify that `index.html` and `README.md` are at the top level alongside the `src` and `tests` folders.
 
@@ -40,4 +40,3 @@ node --test tests/finance.test.mjs
 ```
 ````[cite: 1]
 
-<FollowUp label="Want me to add GitHub Pages deployment steps to this README?" query="Yes, add GitHub Pages deployment steps to the README.md for Forma."/>
