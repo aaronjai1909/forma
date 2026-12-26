@@ -1,52 +1,45 @@
 # Forma
 
-Forma is a personal finance tracker I built to help me organize my money, manage budgets, and keep track of savings goals.
+Forma is a personal finance tracker I built to help me organize my money, manage budgets, and track savings goals.
 
 ## Features
 
 - **Budgeting:** Organize money into Spending, Sinking Funds, and Long-Term Investments.
-- **Financial tracking:** Monitor income, expenses, balances, and monthly budgets.
-- **Savings goals:** Set goals and track your progress.
-- **Projections:** Explore how your finances could change over time.
-- **Data persistence:** Saves your data locally using `localStorage`.
-- **Unit testing:** Tests core financial logic in `tests/finance.test.mjs`.
+- **Transactions:** Track income, expenses, and transfers.
+- **Savings goals:** Set targets and monitor progress.
+- **Projections:** Explore possible future balances.
+- **Customization:** Adjust themes, currency, income, and allocation rules.
+- **Data persistence:** Automatically saves data using `localStorage`.
 
 ## Getting Started
 
-### 1. Open Forma
+1. Download or clone the repository.
+2. Open `index.html` in your browser.
+3. Set up your income and budget allocations.
+4. Create buckets for different financial goals.
+5. Start recording transactions.
 
-Download or clone the repository, extract the files if needed, and open `index.html` in your browser.
+## Using Forma
 
-No build step or account is required.
+| Feature | What it does |
+|---|---|
+| **Home** | View your balances, income, spending, and financial summaries. |
+| **Actual / Projected** | Switch between recorded finances and future projections. |
+| **Month selector** | Navigate between monthly records. |
+| **Add Entry** | Record income, expenses, or transfers. |
+| **Buckets** | Create, edit, archive, and manage your budget categories. |
+| **Edit Splits** | Adjust how your income is allocated across buckets. |
+| **Your Goals** | Track progress toward your savings targets. |
+| **Settings** | Change your theme, currency, profile, and income settings. |
+| **Data Management** | Export, import, or reset your financial data. |
 
-### 2. Set Up Your Budget
+### A Few Things to Know
 
-If you're using Forma for the first time, start by organizing your money into buckets.
-
-- **Spending:** Money for everyday expenses.
-- **Sinking Funds:** Money set aside for planned or occasional expenses.
-- **Long-Term Investments:** Money allocated toward longer-term financial goals.
-
-Set your allocation rules so they add up to 100%.
-
-### 3. Add Your Finances
-
-Enter your starting figures and begin recording your income and expenses. Keep your balances and allocations updated so your dashboard reflects your current finances.
-
-### 4. Set Your Goals
-
-Create savings goals and use the projections to see how your progress could look over time.
-
-### 5. Keep Track
-
-Check your dashboard regularly to see where your money is going and whether your budget is still on track.
-
-## Running Locally
-
-Forma runs directly in the browser.
-
-- **Direct open:** Double-click `index.html` or open it in your browser.
-- **Local server (recommended when editing):** Open a terminal in your `forma` folder and run `npx serve` or `python3 -m http.server`.
+- Bucket allocations should add up to 100%.
+- Sinking Fund buckets can be used to track savings goals.
+- Transfers move money between buckets without counting as income or expenses.
+- Projected balances are estimates, not guaranteed returns.
+- Your data stays in your browser. Export backups regularly to avoid losing it.
 
 ## Running Tests
 
@@ -60,23 +53,28 @@ node --test tests/finance.test.mjs
 
 - `index.html` — Main entry point
 - `src/styles.css` — Application styling
-- `src/state.js` — State management and local storage
+- `src/state.js` — State management
 - `src/finance.js` — Financial calculations
 - `src/chart.js` — Charts and visualizations
 - `src/app.js` — Application logic and UI interactions
-- `tests/finance.test.mjs` — Financial logic tests
-
-## Data & Privacy
-
-Forma stores your data locally in your browser using `localStorage`. It does not use a backend server or external database.
-
-This project is for personal tracking and learning. It is not financial, tax, or investment advice.
+- `tests/finance.test.mjs` — Unit tests
 
 ## What I Did vs. Where AI Helped
 
-I handled the product direction, budgeting rules, and decisions about how Forma should work. I also used AI to help implement and refine parts of the app.
+Forma started as my own idea for a personal finance tracker. I wanted an application that could help me organize my money, manage financial goals, and understand where my income goes. I made the decisions about its features, budgeting system, design, and overall user experience.
 
-- **Financial logic:** Designed the bucket system, 100% allocation rule, monthly rollovers, savings goals, and projections.
-- **Data management:** Defined how data is stored, validated, migrated, and recovered, including undo/redo.
-- **Interface:** Planned the dashboard, themes, keyboard shortcuts, and project structure. AI helped with parts of the initial UI, CSS, and interactions.
-- **Testing:** Tested the app, checked edge cases, and reviewed AI-assisted code against my requirements.
+I used AI as a development assistant to help turn those ideas into a working application. It helped write and refine code, troubleshoot bugs, and improve parts of the interface. I was responsible for defining requirements, reviewing suggestions, testing the results, and deciding what needed to change.
+
+Some of the areas I worked on include:
+
+- **Product direction:** Planned Forma's purpose, features, layout, and user experience.
+- **Financial system:** Designed the bucket-based budgeting approach, allocation presets, rollover rules, and savings goals.
+- **Financial calculations:** Defined how income, expenses, transfers, balances, and projections should work.
+- **Data management:** Worked on local storage, backups, data validation, and recovery features.
+- **Testing and refinement:** Tested the application, identified bugs and edge cases, and refined the implementation to match my requirements.
+
+AI played an important role in the implementation, but the direction and decisions behind Forma came from me. I wanted to build something I would actually use while learning how its different parts work together.
+
+## Disclaimer
+
+Forma is a personal project for financial tracking and visualization, not professional financial, tax, or investment advice.
