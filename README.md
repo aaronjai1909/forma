@@ -2,7 +2,7 @@
 
 Forma is a personal finance tracker I built to help me organize my money, manage budgets, and track savings goals.
 
-<!-- Add a screenshot of the Forma dashboard here. -->
+![Forma Dashboard](screenshots/dashboard.png)
 
 ## Features
 
