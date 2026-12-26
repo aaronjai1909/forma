@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7f5">
+<meta name="description" content="Forma is a personal finance tracker for budgeting, savings goals, and financial projections.">
 <title>Forma — Personal Finance</title>
 <link rel="stylesheet" href="src/styles.css">
 </head>
@@ -11,7 +12,7 @@
 <div class="app">
 <header>
  <div class="row" style="gap:14px"><button class="btn small" id="backButton" onclick="goBack()" style="display:none" aria-label="Go back">← Back</button><div class="logo">forma<span>.</span></div></div>
- <div class="header-right"><span class="sub desktop-only" id="headerLabel">Your money, your direction.</span><button class="btn small desktop-only" onclick="navigate('buckets')">Buckets</button><button class="icon-btn" onclick="navigate('settings')" title="Settings" aria-label="Settings">⚙</button><div class="avatar" id="avatar" onclick="navigate('settings')" style="cursor:pointer" title="Profile & Settings">F</div></div>
+ <div class="header-right"><span class="sub desktop-only" id="headerLabel">Your money, your direction.</span><button class="btn small desktop-only" onclick="navigate('buckets')">Buckets</button><button class="settings-pill" type="button" onclick="navigate('settings')" title="Open settings" aria-label="Settings"><span class="avatar" id="avatar" aria-hidden="true">F</span><span class="settings-word">Settings</span></button></div>
 </header>
 <main>
 <div class="welcome">
@@ -231,7 +232,7 @@
   <div class="field full"><label>Monthly take-home pay</label><input type="number" id="incomeBase" min="0" step=".01" required></div>
   <div class="field"><label>Side income</label><input type="number" id="incomeSide" min="0" step=".01"></div>
   <div class="field"><label>Recurring bonuses</label><input type="number" id="incomeBonus" min="0" step=".01"></div>
- </div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal('incomeModal')">Cancel</button><button type="submit" class="btn primary">Save income</button></div></form>
+ </div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal('incomeModal')">Cancel</button><button class="btn primary">Save income</button></div></form>
 </div></div>
 
 <div class="phase-celebration" id="celebration" onclick="if(event.target===this)closeCelebration()"><div class="celebrate-card" role="dialog" aria-modal="true" aria-labelledby="celebrateTitle"><button type="button" class="btn small celebrate-close" onclick="closeCelebration()" aria-label="Dismiss achievement">✕</button>
@@ -241,9 +242,6 @@
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="src/state.js"></script>
-<script src="src/finance.js"></script>
-<script src="src/chart.js"></script>
 <script src="src/app.js"></script>
 </body>
 </html>
