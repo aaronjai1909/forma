@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7f5">
+<title>Forma — Personal Finance</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="row" style="gap:14px"><button class="btn small" id="backButton" onclick="goBack()" style="display:none" aria-label="Go back">← Back</button><div class="logo">forma<span>.</span></div></div>
+ <div class="header-right"><span class="sub desktop-only" id="headerLabel">Your money, your direction.</span><button class="btn small desktop-only" data-nav="buckets">Buckets</button><button class="icon-btn" data-nav="settings" title="Settings" aria-label="Settings">⚙</button><div class="avatar" id="avatar" data-nav="settings" style="cursor:pointer" title="Profile & Settings">F</div></div>
+</header>
+<main>
+<div class="welcome">
+ <div><h1 id="pageTitle">Financial overview</h1><p class="sub" id="today"></p></div>
+ <div class="actions" id="dashboardActions">
+  <div class="mode-switch"><button class="active" id="actualBtn" onclick="setMode('actual')">Actual</button><button id="projectedBtn" onclick="setMode('projected')">Projected</button></div>
+  <button class="btn primary" id="openTxBtn">＋ <span class="desktop-only">Add entry</span></button>
+ </div>
+</div>
+
+<div class="card onboarding" id="allocationOnboarding" style="display:none">
+ <div class="section-head" style="margin-bottom:10px"><div><h2>Start with an allocation rule</h2><p class="sub">Forma is ready for your system. Choose a preset or build your own categories from scratch.</p></div></div>
+ <div class="row" style="flex-wrap:wrap"><select class="preset-select" id="onboardingAllocationMode" onchange="setAllocationMode(this.value)">
+  <option value="blank">Blank / None</option><option value="50-30-20">50 / 30 / 20</option><option value="60-40">60 / 40</option><option value="70-20-10">70 / 20 / 10</option><option value="80-20">80 / 20</option><option value="pay-yourself-first">Pay Yourself First</option><option value="custom">Custom</option>
+ </select><button class="btn primary" data-nav="buckets">Set up buckets</button></div>
+</div>
+<div id="actualView" class="view active">
+ <div class="row" style="justify-content:flex-end;margin-bottom:12px;flex-wrap:wrap">
+  <label class="sub" for="monthSelect">Viewing month</label><input id="monthSelect" type="month" style="padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)" onchange="setSelectedMonth(this.value)">
+ </div>
+ <div class="card pulse-card" id="pulseCard">
+ <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+  <div>
+   <h3 style="display:flex;align-items:center;gap:8px">Money Pulse <span class="pill spending" id="pulseStatus">Ready</span></h3>
+   <p class="sub">A calm snapshot of your runway, savings rate, and pacing this month.</p>
+  </div>
+  <span class="sub" id="pulseMonthTag">This month</span>
+ </div>
+ <div class="pulse-grid">
+  <div class="pulse-item">
+   <div class="pulse-label">Savings rate</div>
+   <div class="pulse-value" id="pulseSavingsRate">—</div>
+   <div class="pulse-note" id="pulseSavingsNote">Income minus expenses</div>
+  </div>
+  <div class="pulse-item">
+   <div class="pulse-label">Cash runway</div>
+   <div class="pulse-value" id="pulseRunway">—</div>
+   <div class="pulse-note" id="pulseRunwayNote">At current spending pace</div>
+  </div>
+  <div class="pulse-item">
+   <div class="pulse-label">Month pacing</div>
+   <div class="pulse-value" id="pulsePacing">—</div>
+   <div class="pulse-note" id="pulsePacingNote">Spending vs. month elapsed</div>
+  </div>
+ </div>
+ <div class="pulse-insight" id="pulseInsight"><span>◎</span><span id="pulseInsightText">Add your monthly income or log your first entry to see personalized pacing and runway insights.</span></div>
+</div>
+<div class="grid stats">
+  <div class="card"><div class="stat-label">Monthly income</div><div class="stat-value" id="incomeStat">₱0</div><div class="stat-foot">Base pay + extras + logged income</div></div>
+  <div class="card"><div class="stat-label">Target allocation</div><div class="stat-value" id="targetStat">₱0</div><div class="stat-foot">Based on this month's income</div></div>
+  <div class="card"><div class="stat-label">Actual allocated</div><div class="stat-value" id="actualStat">₱0</div><div class="stat-foot">Expenses recorded this month</div></div>
+  <div class="card"><div class="stat-label">Unallocated</div><div class="stat-value" id="unallocatedStat">₱0</div><div class="stat-foot" id="allocationFoot">Available for allocation</div></div>
+ </div>
+ <div class="grid content-grid">
+  <div class="card">
+   <div class="section-head"><div><h2>Your allocations</h2><p class="sub">Where this month's income is going</p></div><button class="btn small" data-nav="buckets">Edit splits ↗</button></div>
+   <div class="allocation-summary" id="allocationBar"></div><div class="legend" id="allocationLegend"></div>
+   <div style="height:1px;background:var(--line);margin:20px 0"></div>
+   <div class="section-head"><h3>Bucket balances</h3><span class="sub">Month activity / available</span></div><div class="bucket-list" id="bucketProgress"></div>
+  </div>
+  <div class="right-stack">
+   <div class="card balance-card"><div class="stat-label">Available cash</div><div class="stat-value" id="cashStat">₱0</div><div class="stat-foot">Opening balances + logged income − logged expenses</div></div>
+   <div class="card"><div class="section-head"><div><h2>Your goals</h2><p class="sub">Small steps add up</p></div><span>◉</span></div><div id="goalsList"></div></div>
+   <div class="card"><div class="section-head"><h3>Income settings</h3><button class="btn small" id="editIncomeBtn">Edit</button></div>
+    <div class="row" style="justify-content:space-between"><span class="sub">Monthly take-home</span><b id="baseIncome">₱0</b></div>
+    <div class="row" style="justify-content:space-between;margin-top:12px"><span class="sub">Side income & bonuses</span><b id="extraIncome">₱0</b></div>
+   </div>
+  </div>
+ </div>
+ <div class="card transactions"><div class="section-head"><div><h2>Activity</h2><p class="sub" id="activityCaption">Transactions in the selected month</p></div><button class="btn small" id="openTxBtn">＋ Add entry</button></div>
+  <table><thead><tr><th>TRANSACTION</th><th>DATE</th><th>TYPE</th><th>BUCKET</th><th style="text-align:right">AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table>
+ </div>
+</div>
+
+<div id="projectedView" class="view">
+ <div class="grid stats">
+  <div class="card"><div class="stat-label">Starting balance</div><div class="stat-value" id="projectionStart">₱0</div><div class="stat-foot">Selected starting-balance scope</div></div>
+  <div class="card"><div class="stat-label">Projected final balance</div><div class="stat-value" id="projectionEnd">₱0</div><div class="stat-foot" id="projectionPeriod">Over 10 years</div></div>
+  <div class="card"><div class="stat-label">Estimated contributions</div><div class="stat-value" id="projectionContributions">₱0</div><div class="stat-foot">Modeled investment contributions</div></div>
+  <div class="card"><div class="stat-label">Estimated growth</div><div class="stat-value positive" id="projectionGrowth">₱0</div><div class="stat-foot">Modeled investment returns</div></div>
+ </div>
+ <div class="card" style="margin-bottom:15px">
+  <div class="section-head"><div><h2>Future explorer</h2><p class="sub">Explore different paths your money could take.</p></div><span class="pill investing">Projection only</span></div>
+  <div class="scenario-row">
+   <button class="scenario" data-scenario="conservative" onclick="setScenario('conservative')">Conservative<br><span class="sub" id="conRate">3%</span></button>
+   <button class="scenario active" data-scenario="moderate" onclick="setScenario('moderate')">Moderate<br><span class="sub" id="modRate">6%</span></button>
+   <button class="scenario" data-scenario="optimistic" onclick="setScenario('optimistic')">Optimistic<br><span class="sub" id="optRate">9%</span></button>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(2,1fr);gap:20px">
+   <div class="range-row"><div class="row" style="justify-content:space-between"><b>Annual growth rate</b><b id="rateValue">6%</b></div><input type="range" id="growthRate" min="0" max="20" step=".5" value="6"><p class="sub">Adjust the assumed annual return.</p></div>
+   <div class="range-row"><div class="row" style="justify-content:space-between"><b>Projection period</b><b id="yearValue">10 years</b></div><input type="range" id="years" min="1" max="40" value="10" oninput="updateProjection()"><p class="sub">Explore your finances over time.</p></div>
+  </div>
+  <div class="range-row"><div class="row" style="justify-content:space-between"><b>Annual income growth</b><b id="salaryValue">5%</b></div><input type="range" id="salaryGrowth" min="0" max="20" step=".5" value="0" oninput="updateProjection()"></div>
+  <div class="field" style="max-width:360px"><label>Starting balance includes</label><select id="projectionScope" onchange="updateProjection()"><option value="all">All buckets</option><option value="investing">Investments + sinking funds only</option></select></div>
+  <canvas id="projectionChart" height="230" aria-label="Projected balance chart"></canvas>
+  <div class="chart-legend"><span class="legend-item"><i class="dot" style="background:#7899bc"></i>Projected balance</span><span class="legend-item"><i class="dot" style="background:#b9c6d4"></i>Contributions</span></div>
+  <p class="sub" style="margin-top:18px">Illustrative projection, not a guaranteed return. Growth is applied only to long-term investing balances. Sinking funds are included in the starting balance when selected but do not earn modeled returns.</p>
+ </div>
+</div>
+
+<div id="bucketsView" class="view">
+ <div class="section-head"><div><h1>Your buckets</h1><p class="sub">Build a financial system that works your way.</p></div><button class="btn primary" onclick="openBucket()">＋ New bucket</button></div>
+ <div class="card"><div class="setting-row" style="padding-top:0"><div><b>Allocation mode</b><p class="sub">Choose a rule preset or manage your own categories.</p></div><select class="preset-select" id="bucketAllocationMode" onchange="setAllocationMode(this.value)"><option value="blank">Blank / None</option><option value="50-30-20">50 / 30 / 20</option><option value="60-40">60 / 40</option><option value="70-20-10">70 / 20 / 10</option><option value="80-20">80 / 20</option><option value="pay-yourself-first">Pay Yourself First</option><option value="custom">Custom</option></select></div><div class="section-head"><div><h2>Allocation overview</h2><p class="sub">Your percentages should add up to 100%.</p></div><b id="allocationTotal">100%</b></div>
+  <div class="allocation-summary" id="editorBar"></div><div id="balanceStatus" class="balance-status"></div>
+  <div class="allocation-editor" id="bucketEditor" style="margin-top:15px"></div>
+  <div class="row" style="justify-content:space-between;margin-top:20px;flex-wrap:wrap"><button class="btn" onclick="openBucket()">＋ Add bucket</button><button class="btn green" onclick="rebalance()">Distribute remaining</button></div>
+ </div>
+ <div class="card" style="margin-top:15px"><h2>How allocations work</h2><p class="sub" style="line-height:1.8;margin-top:8px">Percentages set each bucket's monthly target. Spending rollover carries unused spending allocation into later months when enabled. Transfers move money between buckets without creating income or expense. Archived buckets remain available in history but no longer receive new allocation.</p></div>
+</div>
+
+<div id="settingsView" class="view">
+ <div class="section-head"><div><h1>Settings</h1><p class="sub">Make Forma yours.</p></div></div>
+ <div class="card">
+  <h2>Appearance</h2><p class="sub">Drag the switch: Left for Light, Middle for Auto (default), Right for Dark.</p>
+  <div class="setting-row"><div><b>Theme</b><p class="sub">Current mode: <b id="themeCurrentText">Auto</b></p></div>
+   <div class="theme-slider-wrap">
+    <div class="theme-slider-labels">
+     <span data-theme-choice="light" onclick="setTheme('light')">☀ Light</span>
+     <span data-theme-choice="auto" onclick="setTheme('auto')">◐ Auto</span>
+     <span data-theme-choice="dark" onclick="setTheme('dark')">☾ Dark</span>
+    </div>
+    <div class="theme-slider">
+     <input type="range" id="themeSlider" min="0" max="2" step="1" value="1" aria-label="Theme switch: left light, middle auto, right dark" oninput="setThemeFromSlider(this.value)">
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h2>Profile</h2><p class="sub">Add your name and personalize how Forma greets you.</p>
+  <div class="form-grid">
+   <div class="field"><label>Your name</label><input id="profileName" maxlength="40" placeholder="e.g. Alex"></div>
+   <div class="field"><label>Header initials</label><input id="profileInitials" maxlength="3" placeholder="F"></div>
+  </div><div class="modal-actions"><button class="btn primary" id="saveProfileBtn">Save profile</button></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h2>Allocation mode</h2><p class="sub">Presets create starter buckets with zero balances and no transactions. Choose Custom to design your own.</p>
+  <div class="setting-row"><div><b>Allocation rule</b><p class="sub">You can change or customize this any time.</p></div><select class="preset-select" id="settingsAllocationMode" onchange="setAllocationMode(this.value)"><option value="blank">Blank / None</option><option value="50-30-20">50 / 30 / 20</option><option value="60-40">60 / 40</option><option value="70-20-10">70 / 20 / 10</option><option value="80-20">80 / 20</option><option value="pay-yourself-first">Pay Yourself First</option><option value="custom">Custom</option></select></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h2>Currency & income</h2><div class="setting-row"><div><b>Currency symbol</b><p class="sub">Choose how money is displayed.</p></div>
+   <select id="currencySelect" onchange="changeCurrency(this.value)" style="max-width:190px"><option value="₱">₱ Philippine Peso</option><option value="$">$ US Dollar</option><option value="€">€ Euro</option><option value="£">£ British Pound</option><option value="¥">¥ Yen</option><option value="S$">S$ Singapore Dollar</option><option value="A$">A$ Australian Dollar</option></select>
+  </div><button class="btn" style="margin-top:14px" id="editIncomeBtn">Edit income settings</button>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h2>Rollover</h2><p class="sub">Carry unspent Spending allocations into the next month.</p>
+  <label class="check-row" style="margin-top:15px"><input type="checkbox" id="rolloverSetting" onchange="toggleRollover(this.checked)"> Carry forward unspent spending funds</label>
+  <p class="sub" style="margin-top:8px">Rollover changes the next month's spending budget; it does not create income.</p>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h2>Data management</h2><p class="sub">Storage is per-browser and per-origin. Data does not automatically sync across devices or browsers; cross-device sync requires a backend.</p>
+  <div class="sub" id="dataStatus" style="margin-top:10px">Last saved: — · Last exported: —</div>
+  <div class="actions" style="margin-top:15px;flex-wrap:wrap"><button class="btn" id="exportBtn">Export backup</button><button class="btn" id="importBtn">Import backup</button><input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)"><button class="btn" id="sampleBtn">Load sample data (₱)</button><button class="btn danger" id="resetBtn">Clear all data</button></div>
+  <div style="margin-top:18px"><div class="row" style="justify-content:space-between"><b>Recently deleted &amp; undo history</b><button class="btn small" id="refreshRecoveryBtn">Refresh</button></div><div id="recoveryList" class="sub" style="margin-top:10px">No recoverable changes.</div></div>
+ </div>
+</div>
+</main>
+<footer>FORMA · Your money, your direction. · Financial data stays in this browser.</footer>
+<nav class="mobile-nav">
+ <button class="active" data-view="dashboard" onclick="navigate('dashboard')"><span>⌂</span>Home</button>
+ <button data-view="buckets" data-nav="buckets"><span>▤</span>Buckets</button>
+ <button id="openTxBtn"><span>＋</span>Add</button>
+ <button data-view="settings" data-nav="settings"><span>⚙</span>Settings</button>
+</nav>
+</div>
+
+<div class="modal-backdrop" id="transactionModal" onclick="backdropClose(event,'transactionModal')"><div class="modal">
+ <h2>New transaction</h2><p class="sub">A quick update to your financial picture.</p>
+ <form id="transactionForm" onsubmit="saveTransaction(event)">
+  <div class="form-grid">
+   <div class="field full"><label>Amount</label><input id="txAmount" type="number" min=".01" step=".01" placeholder="0.00" required></div>
+   <div class="field"><label>Type</label><select id="txType" onchange="updateTransactionFields()"><option value="Expense">Expense</option><option value="Income">Income</option><option value="Transfer">Transfer</option></select></div>
+   <div class="field"><label>Date</label><input id="txDate" type="date" required></div>
+   <div class="field" id="fromField"><label>Bucket / Category</label><select id="txBucket"></select></div>
+   <div class="field" id="toField" style="display:none"><label>Transfer to</label><select id="txTo"></select></div>
+   <div class="field full"><label>Note (optional)</label><input id="txNote" maxlength="120" placeholder="What was this for?"></div>
+  </div>
+  <div class="modal-actions"><button type="button" class="btn" onclick="closeModal('transactionModal')">Cancel</button><button type="submit" class="btn primary">Save entry</button></div>
+ </form>
+</div></div>
+
+<div class="modal-backdrop" id="bucketModal" onclick="backdropClose(event,'bucketModal')"><div class="modal">
+ <h2 id="bucketModalTitle">Create bucket</h2><p class="sub" id="bucketModalSubtitle">Give your money a destination.</p>
+ <form id="bucketForm" onsubmit="saveBucket(event)">
+  <input type="hidden" id="bucketId">
+  <div class="form-grid">
+   <div class="field full"><label>Bucket name</label><input id="bucketName" required maxlength="35" placeholder="e.g. Emergency Fund"></div>
+   <div class="field"><label>Type</label><select id="bucketType"><option value="Spending">Spending</option><option value="Sinking Fund">Sinking Fund</option><option value="Long-Term Investing">Long-Term Investing</option></select></div>
+   <div class="field"><label>Allocation (%)</label><input id="bucketPercent" type="number" min="0" max="100" step=".1" value="10" required></div>
+   <div class="field"><label>Target amount (optional)</label><input id="bucketTarget" type="number" min="0" step=".01" placeholder="0"></div>
+   <div class="field"><label>Target date (optional)</label><input id="bucketDate" type="date"></div>
+   <div class="field"><label>Opening balance</label><input id="bucketOpening" type="number" min="0" step=".01" value="0"></div>
+  </div>
+  <div class="setting-row" id="archiveRow" style="display:none;margin-top:12px"><div><b>Bucket status</b><p class="sub">Archived buckets are hidden from new allocation suggestions.</p></div><label class="check-row"><input type="checkbox" id="bucketArchived"> Archived</label></div>
+  <div id="bucketHistoryActions" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+   <b style="font-size:12px">Bucket actions</b>
+   <div class="actions" style="margin-top:10px;flex-wrap:wrap">
+    <button type="button" class="btn small" onclick="openReallocateFromEditor()">Reallocate %</button>
+    <button type="button" class="btn small" onclick="zeroBucket()">Zero-out balance</button>
+    <button type="button" class="btn small danger" onclick="deleteBucket()">Delete bucket</button>
+   </div>
+   <label class="check-row" style="margin-top:12px"><input type="checkbox" id="deleteHistory"> Also delete this bucket's related transactions</label>
+   <p class="sub" style="margin-top:8px">Leave unchecked to archive the bucket and preserve its full history. Checking this permanently removes related records.</p>
+  </div>
+  <div class="modal-actions"><button type="button" class="btn" onclick="closeModal('bucketModal')">Cancel</button><button type="submit" class="btn primary">Save bucket</button></div>
+ </form>
+</div></div>
+
+<div class="modal-backdrop" id="reallocateModal" onclick="backdropClose(event,'reallocateModal')"><div class="modal">
+ <h2>Reallocate your percentage</h2><p class="sub" id="reallocateDescription"></p>
+ <div class="field" style="margin-top:20px"><label>Move this allocation to</label><select id="reallocateTarget"></select></div>
+ <div class="modal-actions"><button class="btn" onclick="closeModal('reallocateModal')">Cancel</button><button class="btn primary" onclick="confirmReallocation()">Reallocate %</button></div>
+</div></div>
+
+<div class="modal-backdrop" id="incomeModal" onclick="backdropClose(event,'incomeModal')"><div class="modal">
+ <h2>Income settings</h2><p class="sub">Set your regular monthly income and recurring extras.</p>
+ <form onsubmit="saveIncome(event)"><div class="form-grid">
+  <div class="field full"><label>Monthly take-home pay</label><input type="number" id="incomeBase" min="0" step=".01" required></div>
+  <div class="field"><label>Side income</label><input type="number" id="incomeSide" min="0" step=".01"></div>
+  <div class="field"><label>Recurring bonuses</label><input type="number" id="incomeBonus" min="0" step=".01"></div>
+ </div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal('incomeModal')">Cancel</button><button class="btn primary">Save income</button></div></form>
+</div></div>
+
+<div class="phase-celebration" id="celebration" onclick="if(event.target===this)closeCelebration()"><div class="celebrate-card" role="dialog" aria-modal="true" aria-labelledby="celebrateTitle"><button type="button" class="btn small celebrate-close" onclick="closeCelebration()" aria-label="Dismiss achievement">✕</button>
+ <div class="trophy">✦ 🏆 ✦</div><span class="pill sinking">MILESTONE REACHED</span>
+ <h2 id="celebrateTitle" style="margin-top:12px">Goal completed!</h2><p id="celebrateText">You reached your savings goal.</p>
+ <div class="actions" style="justify-content:center;flex-wrap:wrap"><button class="btn" onclick="closeCelebration()">Not now</button><button class="btn primary" onclick="celebrationNext()">Continue</button></div>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
